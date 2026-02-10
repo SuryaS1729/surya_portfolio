@@ -3,7 +3,7 @@
 :root {
   --background: #fafafa;
   --foreground: #1a1a1a;
-  --accent: #bc002d; /* Japanese Hinomaru red */
+  --accent: #bc002d;
   --muted: #6b6b6b;
   --subtle: #e5e5e5;
 }
@@ -14,8 +14,6 @@
   --color-accent: var(--accent);
   --color-muted: var(--muted);
   --color-subtle: var(--subtle);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 * {
@@ -29,17 +27,16 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
 }
 
 ::selection {
   background: var(--accent);
-  color: white;
+  color: #fff;
 }
 
-/* Subtle animations */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -57,6 +54,37 @@ body {
   }
   to {
     width: 24px;
+  }
+}
+
+@keyframes drawBranch {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bloomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+}
+
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-34px, 200px) rotate(140deg);
   }
 }
 
@@ -84,14 +112,13 @@ body {
   width: 0;
 }
 
-/* Project link hover effect */
 .project-link {
   position: relative;
   transition: color 0.3s ease;
 }
 
 .project-link::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -2px;
   left: 0;
@@ -109,7 +136,94 @@ body {
   width: 100%;
 }
 
-/* Minimal scrollbar */
+.tree-scene {
+  opacity: 0.96;
+  z-index: 1;
+}
+
+.tree-branch {
+  fill: none;
+  stroke: #050505;
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--path-length);
+  stroke-dashoffset: var(--path-length);
+  animation: drawBranch 2.4s ease-out forwards;
+}
+
+.tree-delay-1 {
+  animation-delay: 0.35s;
+}
+
+.tree-delay-2 {
+  animation-delay: 0.55s;
+}
+
+.tree-delay-3 {
+  animation-delay: 0.85s;
+}
+
+.tree-delay-4 {
+  animation-delay: 1.05s;
+}
+
+.blossom {
+  transform-origin: center;
+  opacity: 0;
+  animation: bloomIn 0.9s ease-out forwards;
+}
+
+.blossom-delay-1 {
+  animation-delay: 1.4s;
+}
+
+.blossom-delay-2 {
+  animation-delay: 1.7s;
+}
+
+.blossom-delay-3 {
+  animation-delay: 2s;
+}
+
+.blossom-petal {
+  fill: #e9c0c7;
+}
+
+.falling-petal {
+  fill: #edc4cb;
+  opacity: 0;
+  transform-origin: center;
+  animation: petalDrift 7.6s linear infinite;
+}
+
+.petal-delay-1 {
+  animation-delay: 2.4s;
+}
+
+.petal-delay-2 {
+  animation-delay: 3.2s;
+}
+
+.petal-delay-3 {
+  animation-delay: 2.8s;
+}
+
+.petal-delay-4 {
+  animation-delay: 3.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-branch,
+  .blossom,
+  .falling-petal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 4px;
 }
